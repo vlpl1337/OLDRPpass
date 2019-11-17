@@ -1,0 +1,8 @@
+name: OLDRPpass
+version: 1.1.7
+author: DarkPhantom1337
+description: OLDRPpass by DarkPhantom1337
+main: me.darkphantom1337.OLDRPpass.Main
+softdepend: [Vault]
+commands:
+  pass:
