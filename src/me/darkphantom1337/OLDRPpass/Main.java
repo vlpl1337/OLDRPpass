@@ -25,7 +25,7 @@ public class Main extends JavaPlugin {
 
 	@SuppressWarnings("static-access")
 	public void onEnable() {
-		this.getLogger().info("-->> Plugin enabled! Author:" + " DarkPhantom1337");
+		this.getLogger().info("-->> Plugin enabled!  Author:" + " DarkPhantom1337");
 		setupEconomy();
 		loadFiles();
 		passnum = data.getDataFile().getInt("NextPassNum");
