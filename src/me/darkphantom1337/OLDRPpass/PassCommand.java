@@ -35,7 +35,7 @@ public class PassCommand implements CommandExecutor {
 			if (args[0].equals("reload") && p.hasPermission("pass.reload")) {
 				plugin.cfg.reloadConfigFile();
 				plugin.data.reloadDataFile();
-				p.sendMessage("§aÏëàãèí óñïåøíî ïåðåçàãðóæåí. Èçìåíåíèÿ â êîíôèãå ïðèìåíåíû!");
+				p.sendMessage("ÐŸÐ»Ð°Ð³Ð¸Ð½ ÑƒÑÐ¿ÐµÑˆÐ½Ð¾ Ð¿ÐµÑ€ÐµÐ·Ð°Ð³Ñ€ÑƒÐ¶ÐµÐ½!");
 				return true;
 			}
 			if (args[0].equalsIgnoreCase("help")) {
@@ -125,7 +125,7 @@ public class PassCommand implements CommandExecutor {
 			}
 			if (args[0].equalsIgnoreCase("gender")) {
 				String gender = args[1];
-				if (gender.equals("Ìóæ÷èíà") || gender.equals("Æåíùèíà")) {
+				if (gender.equals("ÐœÑƒÐ¶Ñ‡Ð¸Ð½Ð°") || gender.equals("Ð–ÐµÐ½Ñ‰Ð¸Ð½Ð°")) {
 					DataFile.setGender(p, gender);
 					p.sendMessage(plugin.cfg.getConfigFile().getString("Msg.Cmd.gender.+").replace("%gender%", gender));
 					return true;
@@ -135,9 +135,9 @@ public class PassCommand implements CommandExecutor {
 				}
 			}
 		}
-		if (args.length == 4 && sender instanceof Player) {
+		if (args.length >= 4 && sender instanceof Player) {
 			Player p = (Player) sender;
-			if (args[0].equalsIgnoreCase("birhtday")) {
+			if (args[0].equalsIgnoreCase("birthday")) {
 				String year = args[1];
 				String month = args[2];
 				String day = args[3];

@@ -4,7 +4,6 @@
 	<classpathentry kind="src" path="src"/>
 	<classpathentry kind="lib" path="K:/Spigot/spigot-1.11.2.jar"/>
 	<classpathentry kind="lib" path="K:/Other/Vault.jar"/>
-	<classpathentry kind="lib" path="K:/Other/PlaceholderAPI-2.10.3.jar"/>
-	<classpathentry kind="lib" path="Q:/OLDRPPass/PoweRanks_EDITED_v.1.0.1.jar"/>
+	<classpathentry kind="lib" path="Q:/OLDlvlschool/OLDlvlschool_v.1.0.0.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

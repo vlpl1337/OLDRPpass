@@ -25,6 +25,9 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
 
+import me.darkphantom1337.oldlvlschool.api.EducationAPI;
+import me.darkphantom1337.oldlvlschool.api.LevelsAPI;
+
 public class Passport implements Listener {
 
 	private static Main plugin;
@@ -33,8 +36,10 @@ public class Passport implements Listener {
 	public Passport(Main plugin) {
 		this.plugin = plugin;
 	}
+	private static EducationAPI educ;
+	private static LevelsAPI lvl;
 
-	public static Inventory passmenu = Bukkit.createInventory(null, 9, "                §2Паспорт");
+	public static Inventory passmenu = Bukkit.createInventory(null, 9, "                В§2РџР°СЃРїРѕСЂС‚");
 
 	@SuppressWarnings({ "static-access", "deprecation" })
 	public static void openPassport(Player chey, Player komu) throws IllegalArgumentException, Exception {
@@ -57,7 +62,7 @@ public class Passport implements Listener {
 				booklore.add(s.replace("%country%",
 						getCountry(chey.getAddress())[1].replace("\"country\":", "").replace("\"", "")));
 			} else {
-				booklore.add(s.replace("%level%", "*В разработке* ")
+				booklore.add(s.replace("%level%", ""+ lvl.getLevel(chey.getName()))
 						.replace("%money%", "" + plugin.getEconomy().getBalance(chey.getName()))
 						.replace("%rpname%", data[0]).replace("%work%", getPrefix(chey))
 						.replace("%goblock%",
@@ -70,7 +75,9 @@ public class Passport implements Listener {
 						.replace("%birthday%", data[4]).replace("%vkid%", data[3])
 						.replace("%ip%", chey.getAddress().getHostName()).replace("%lang%", getLang(chey))
 						.replace("%passnum%", Integer.parseInt(data[6]) <= 99 ? "#0000" + data[6]
-								: Integer.parseInt(data[6]) >= 100 ? "#000" + data[6] : "#000" + data[6]));
+								: Integer.parseInt(data[6]) >= 100 ? "#000" + data[6] : "#000" + data[6])
+						.replace("%educ%", educ.getEducation(chey))
+						.replace("%lvl_parts%", ""+lvl.getParts(chey.getName())));
 
 			}
 		}
@@ -80,7 +87,7 @@ public class Passport implements Listener {
 
 		ItemStack gps = new ItemStack(Material.COMPASS, 1);
 		ItemMeta gpsmeta = gps.getItemMeta();
-		gpsmeta.setDisplayName("§7GPS [В РАЗРАБОТКЕ]");
+		gpsmeta.setDisplayName("В§7GPS [Р’ СЂР°Р·СЂР°Р±РѕС‚РєРµ]");
 		gps.setItemMeta(gpsmeta);
 		passmenu.setItem(5, gps);
 		komu.openInventory(passmenu);
@@ -90,7 +97,7 @@ public class Passport implements Listener {
 	public void onMenuClick(InventoryClickEvent e) {
 		if (e.getClickedInventory() != null) {
 			if (e.getClickedInventory().getSize() == 9) {
-				if (e.getClickedInventory().getTitle() == "                §2Паспорт") {
+				if (e.getClickedInventory().getTitle() == "                В§2РџР°СЃРїРѕСЂС‚") {
 					e.setCancelled(true);
 				}
 			}
@@ -128,7 +135,7 @@ public class Passport implements Listener {
 			playerYaml.load(playerFile);
 
 			String rank = playerYaml.getString("players." + player.getName());
-			prefix = rankYaml.getString("Groups." + rank + ".prefix").replaceAll("&", "§");
+			prefix = rankYaml.getString("Groups." + rank + ".prefix").replaceAll("&", "В§");
 		} catch (Exception e) {
 			plugin.getLogger().severe(" Method: getPrefix(Player player) ERROR -- ERROR Please send ERROR DarkPhantom1337");
 		}
@@ -146,11 +153,11 @@ public class Passport implements Listener {
 			stream.close();
 			String[] str = entirePage.toString().split(",");
 			if (str[0].contains("fail"))
-				return new String[] { "Не определено", "Не определено", "Не определено" };
+				return new String[] { "РќРµ РѕРїСЂРµРґРµР»РµРЅРѕ", "РќРµ РѕРїСЂРµРґРµР»РµРЅРѕ", "РќРµ РѕРїСЂРµРґРµР»РµРЅРѕ" };
 			else
 				return str;
 		} catch (Exception e) {
-			return new String[] { "Не определено", "Не определено", "Не определено" };
+			return new String[] { "РќРµ РѕРїСЂРµРґРµР»РµРЅРѕ", "РќРµ РѕРїСЂРµРґРµР»РµРЅРѕ", "РќРµ РѕРїСЂРµРґРµР»РµРЅРѕ" };
 		}
 	}
 
@@ -158,6 +165,9 @@ public class Passport implements Listener {
 		try {
 			Object ep = getMethod("getHandle", p.getClass()).invoke(p, null);
 			Field f = ep.getClass().getDeclaredField("locale");
+			for (int i = 0; i < ep.getClass().getDeclaredFields().length;i++) {
+			plugin.getLogger().info(ep.getClass().getDeclaredFields()[i].toString());
+			}
 			f.setAccessible(true);
 			return (String) f.get(ep);
 		} catch (Exception localException) {

@@ -22,7 +22,7 @@ public class ConfigFile {
 	public List<String> lore = Arrays.asList(new String[] { 
 			"§f--------{§eИгровая информация§f}--------", 
 			"§7Вы прожили в городе: §a%level% §7л.",
-			"§7Деньги: §a%money%", 
+			"§7Образование: %educ%",
 			"§7RP имя: §a%rpname%", 
 			"§7Место работы: §a%work%",
 			"§7Преодалено пешком: §a%goblock% §7км.",
@@ -30,7 +30,7 @@ public class ConfigFile {
 			"§7Преодалено вплавь: §a%dived% §7км.",
 			"§f--------{§eРеальная информация§f}--------",
 			"§7Ник: §a%nick%",
-			"§7Уровень: §a%level%",
+			"§7Уровень: §a%lvl_parts%§7/§a%level%",
 			"§7Имя: §a%name%", 
 			"§7Пол: §a%gender%",
 			"§7Дата рождения: §a%birthday%",
