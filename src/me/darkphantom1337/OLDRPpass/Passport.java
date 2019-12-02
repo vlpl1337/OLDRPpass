@@ -160,7 +160,7 @@ public class Passport implements Listener {
 			return new String[] { "Не определено", "Не определено", "Не определено" };
 		}
 	}
-
+	@SuppressWarnings("all")
 	public static String getLang(Player p) {
 		try {
 			Object ep = getMethod("getHandle", p.getClass()).invoke(p, null);
